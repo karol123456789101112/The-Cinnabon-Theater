@@ -1,79 +1,95 @@
 import { useLoginViewModel } from "../viewmodel/useLoginViewModel";
 
+import {
+    Container,
+    Paper,
+    Typography,
+    TextField,
+    Button,
+    Stack,
+    Alert,
+    Box
+} from "@mui/material";
+import AppHeader from "./components/AppHeader";
+import React from "react";
+
 export default function LoginPage() {
     const vm = useLoginViewModel();
 
     return (
-        <div className="container mt-5">
-            <div className="row justify-content-center">
-                <div className="col-md-4">
+        <>
+            <AppHeader />
+            <Container maxWidth="sm" sx={{ mt: 10 }}>
+                <Paper
+                    elevation={6}
+                    sx={{
+                        p: 4,
+                        borderRadius: 3,
+                        backdropFilter: "blur(10px)"
+                    }}
+                >
+                    <Stack spacing={3}>
 
-                    <div className="card shadow">
-                        <div className="card-body">
+                        {/* TITLE */}
+                        <Typography variant="h4" textAlign="center" fontWeight="bold">
+                            Logowanie
+                        </Typography>
 
-                            <h2 className="text-center mb-4">
-                                Logowanie
-                            </h2>
+                        {/* ERROR */}
+                        {vm.error && (
+                            <Alert severity="error">
+                                {vm.error}
+                            </Alert>
+                        )}
 
-                            {vm.error && (
-                                <div className="alert alert-danger">
-                                    {vm.error}
-                                </div>
-                            )}
+                        {/* FORM */}
+                        <Box component="form" onSubmit={vm.handleLogin}>
+                            <Stack spacing={2}>
 
-                            <form onSubmit={vm.handleLogin}>
+                                <TextField
+                                    label="Email"
+                                    type="email"
+                                    fullWidth
+                                    value={vm.email}
+                                    onChange={(e) => vm.setEmail(e.target.value)}
+                                />
 
-                                <div className="mb-3">
-                                    <label>Email</label>
+                                <TextField
+                                    label="Hasło"
+                                    type="password"
+                                    fullWidth
+                                    value={vm.password}
+                                    onChange={(e) => vm.setPassword(e.target.value)}
+                                />
 
-                                    <input
-                                        type="email"
-                                        className="form-control"
-                                        value={vm.email}
-                                        onChange={(e) =>
-                                            vm.setEmail(e.target.value)
-                                        }
-                                    />
-                                </div>
-
-                                <div className="mb-3">
-                                    <label>Hasło</label>
-
-                                    <input
-                                        type="password"
-                                        className="form-control"
-                                        value={vm.password}
-                                        onChange={(e) =>
-                                            vm.setPassword(e.target.value)
-                                        }
-                                    />
-                                </div>
-
-                                <button
-                                    className="btn btn-primary w-100"
+                                <Button
+                                    type="submit"
+                                    variant="contained"
+                                    fullWidth
                                     disabled={vm.loading}
+                                    size="large"
                                 >
-                                    {vm.loading
-                                        ? "Logowanie..."
-                                        : "Zaloguj"}
-                                </button>
+                                    {vm.loading ? "Logowanie..." : "Zaloguj"}
+                                </Button>
 
-                            </form>
+                            </Stack>
+                        </Box>
 
-                            {vm.isAuthenticated && (
-                                <button
-                                    className="btn btn-danger w-100 mt-3"
-                                    onClick={vm.handleLogout}
-                                >
-                                    Wyloguj
-                                </button>
-                            )}
+                        {/* LOGOUT */}
+                        {vm.isAuthenticated && (
+                            <Button
+                                variant="outlined"
+                                color="error"
+                                fullWidth
+                                onClick={vm.handleLogout}
+                            >
+                                Wyloguj
+                            </Button>
+                        )}
 
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
+                    </Stack>
+                </Paper>
+            </Container>
+        </>
     );
 }

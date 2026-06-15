@@ -1,5 +1,7 @@
 import {useAdminViewModel} from "../viewmodel/useAdminViewModel";
 import {Link} from "react-router-dom";
+import AppHeader from "./components/AppHeader";
+import React from "react";
 
 export default function AdminPanelPage() {
 
@@ -7,6 +9,7 @@ export default function AdminPanelPage() {
 
     return(
         <div>
+            <AppHeader />
             {vm.allUsers.map((user) => (
                 <div key={user.id}>
                     {user.id} {user.email} {user.firstName} {user.lastName} {user.role}

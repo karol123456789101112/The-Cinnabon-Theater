@@ -1,7 +1,18 @@
-import {useLocation} from "react-router-dom";
-import {useNavigate} from "react-router-dom";
-import {usePaymentViewModel} from "../viewmodel/usePaymentViewModel";
-import {useScreeningReservationViewModel} from "../viewmodel/useScreeningReservationViewModel";
+import { useLocation, useNavigate } from "react-router-dom";
+import { usePaymentViewModel } from "../viewmodel/usePaymentViewModel";
+import { useScreeningReservationViewModel } from "../viewmodel/useScreeningReservationViewModel";
+import AppHeader from "./components/AppHeader";
+
+import {
+    Container,
+    Paper,
+    Typography,
+    Stack,
+    Chip,
+    Button,
+    Alert,
+    Divider
+} from "@mui/material";
 
 export default function PaymentPage() {
     const location = useLocation();
@@ -10,14 +21,26 @@ export default function PaymentPage() {
     const { seat, movieScreeningId } = location.state || {};
 
     const vm = usePaymentViewModel();
-    const resVM = useScreeningReservationViewModel(movieScreeningId)
+    const resVM = useScreeningReservationViewModel(movieScreeningId);
 
     if (!seat || !movieScreeningId) {
         return (
-            <div>
-                <h2>Błąd</h2>
-                <button onClick={() => navigate(-1)}>Wróć</button>
-            </div>
+            <>
+                <AppHeader />
+                <Container maxWidth="sm" sx={{ mt: 6 }}>
+                    <Alert severity="error">
+                        Błąd: brak danych rezerwacji
+                    </Alert>
+
+                    <Button
+                        sx={{ mt: 2 }}
+                        variant="contained"
+                        onClick={() => navigate(-1)}
+                    >
+                        Wróć
+                    </Button>
+                </Container>
+            </>
         );
     }
 
@@ -34,28 +57,90 @@ export default function PaymentPage() {
 
     if (vm.success) {
         return (
-            <div>
-                <h2>Płatność zakończona</h2>
-                <p>Bilet został utworzony</p>
-            </div>
+            <>
+                <AppHeader />
+                <Container maxWidth="sm" sx={{ mt: 6 }}>
+                    <Alert severity="success">
+                        Płatność zakończona — bilet został utworzony 🎬
+                    </Alert>
+
+                    <Button
+                        sx={{ mt: 2 }}
+                        variant="contained"
+                        onClick={() => navigate("/")}
+                    >
+                        Wróć na stronę główną
+                    </Button>
+                </Container>
+            </>
         );
     }
 
     return (
-        <div>
-            <h2>Płatność</h2>
+        <>
+            <AppHeader />
 
-            Data: {resVM.reservationInfo?.date}<br />
-            Tytuł filmu: {resVM.reservationInfo?.movieTitle}<br />
-            Czas trwania filmu: {resVM.reservationInfo?.duration} minut<br />
-            Godzina rozpoczęcia: {resVM.reservationInfo?.startTime}<br />
-            Numer sali: {resVM.reservationInfo?.roomNumber}<br />
-            Miejsce: {seat.number} {seat.row} <br />
-            Cena: {resVM.reservationInfo?.price} zł<br /><br />
+            <Container maxWidth="sm" sx={{ mt: 6, mb: 6 }}>
+                <Paper elevation={6} sx={{ p: 4, borderRadius: 3 }}>
 
-            <button onClick={onPay} disabled={vm.loading}>
-                {vm.loading ? "Przetwarzanie..." : "Zapłać"}
-            </button>
-        </div>
+                    <Stack spacing={3}>
+
+                        {/* TITLE */}
+                        <Typography variant="h4" fontWeight="bold" textAlign="center">
+                            Płatność
+                        </Typography>
+
+                        <Divider />
+
+                        {/* MOVIE INFO */}
+                        <Stack spacing={1}>
+
+                            <Typography variant="h6">
+                                {resVM.reservationInfo?.movieTitle}
+                            </Typography>
+
+                            <Stack direction="row" spacing={1} flexWrap="wrap">
+                                <Chip label={`Data: ${resVM.reservationInfo?.date}`} />
+                                <Chip label={`Godzina: ${resVM.reservationInfo?.startTime}`} />
+                                <Chip label={`Sala: ${resVM.reservationInfo?.roomNumber}`} />
+                            </Stack>
+
+                        </Stack>
+
+                        <Divider />
+
+                        {/* SEAT INFO */}
+                        <Stack spacing={1}>
+                            <Typography>
+                                Miejsce: <b>{seat.row}{seat.number}</b>
+                            </Typography>
+
+                            <Typography>
+                                Czas trwania: {resVM.reservationInfo?.duration} min
+                            </Typography>
+
+                            <Typography variant="h6" color="primary">
+                                Cena: {resVM.reservationInfo?.price} zł
+                            </Typography>
+                        </Stack>
+
+                        <Divider />
+
+                        {/* PAY BUTTON */}
+                        <Button
+                            variant="contained"
+                            size="large"
+                            fullWidth
+                            onClick={onPay}
+                            disabled={vm.loading}
+                        >
+                            {vm.loading ? "Przetwarzanie..." : "Zapłać"}
+                        </Button>
+
+                    </Stack>
+
+                </Paper>
+            </Container>
+        </>
     );
 }
