@@ -34,16 +34,16 @@ export default function AppHeader() {
                             <Button
                                 color="inherit"
                                 component={Link}
-                                to="/profile"
+                                to="/userPanel"
                             >
                                 Profile
                             </Button>
 
-                            {userRole === "admin" && (
+                            {userRole === "ROLE_ADMIN" && (
                                 <Button
                                     color="inherit"
                                     component={Link}
-                                    to="/admin"
+                                    to="/adminPanel"
                                 >
                                     Admin
                                 </Button>

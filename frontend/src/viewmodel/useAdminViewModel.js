@@ -172,6 +172,7 @@ export function useAdminViewModel(){
         try {
             const newMovieScreening = await addMovieScreening(addMovieScreeningForm);
             setAllMovieScreenings(prev => [...prev, newMovieScreening]);
+            setAddMovieScreeningForm(emptyMovieScreeningForm);
         } catch (err) {
             console.error("Error while adding movie screening " + err)
         } finally {

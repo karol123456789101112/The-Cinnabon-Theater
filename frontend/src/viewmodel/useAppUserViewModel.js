@@ -49,6 +49,7 @@ export function useAppUserViewModel() {
             }
 
             await editUser(form);
+            setShowEditForm(false);
         } catch (e) {
             setError("Błąd podczas wysyłania formularza");
         } finally {

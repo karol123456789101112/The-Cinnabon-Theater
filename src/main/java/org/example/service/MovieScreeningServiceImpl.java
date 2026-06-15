@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.*;
 
@@ -29,20 +30,24 @@ public class MovieScreeningServiceImpl implements MovieScreeningService {
         List<MovieScreening> screenings =
                 movieScreeningRepository.findAllWithMoviesAndGenres();
 
+        LocalDateTime now = LocalDateTime.now();
+
         Map<LocalDate, Map<Long, MovieGroupDto>> grouped = new HashMap<>();
 
         for (MovieScreening ms : screenings) {
+
+            if (ms.getStartTime().isBefore(now)) {
+                continue;
+            }
 
             LocalDate date = ms.getStartTime().toLocalDate();
             LocalTime time = ms.getStartTime().toLocalTime();
 
             Movie movie = ms.getMovie();
 
-            // data
             grouped.putIfAbsent(date, new HashMap<>());
             Map<Long, MovieGroupDto> moviesByDate = grouped.get(date);
 
-            // film
             moviesByDate.putIfAbsent(
                     movie.getId(),
                     new MovieGroupDto(
@@ -59,6 +64,7 @@ public class MovieScreeningServiceImpl implements MovieScreeningService {
             );
 
             MovieGroupDto movieDto = moviesByDate.get(movie.getId());
+
             movieDto.screenings().add(
                     new ScreeningTimeDto(
                             ms.getId(),
@@ -68,10 +74,8 @@ public class MovieScreeningServiceImpl implements MovieScreeningService {
             );
         }
 
-        // sortowanie
         for (Map<Long, MovieGroupDto> moviesByDate : grouped.values()) {
             for (MovieGroupDto movieDto : moviesByDate.values()) {
-
                 movieDto.screenings().sort(
                         Comparator.comparing(ScreeningTimeDto::time)
                 );
