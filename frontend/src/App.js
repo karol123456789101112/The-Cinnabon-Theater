@@ -41,7 +41,6 @@ function AppContent() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/" element={<MovieScreeningsPage />} />
           <Route path="/screenings/:id" element={<ReservationPage />} />
-          <Route path="/adminPanel" element={<AdminPanelPage />} />
           <Route path="*" element={<MovieScreeningsPage />} />
       </Routes>
   );

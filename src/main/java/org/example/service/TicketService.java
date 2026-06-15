@@ -1,5 +1,6 @@
 package org.example.service;
 
+import jakarta.servlet.http.HttpServletResponse;
 import org.example.Dto.CreateTicketDto;
 import org.example.Dto.TicketResponseDto;
 import org.example.Dto.TicketUserResponseDto;
@@ -11,4 +12,6 @@ public interface TicketService {
     List<TicketResponseDto> getAllActiveTickets();
     void cancelTicket(long id);
     List<TicketUserResponseDto> getAllUserTickets(String email);
+    void generateTicketPdf(long ticketId, String email, HttpServletResponse response);
+    void refundTicket(long ticketId, String email);
 }

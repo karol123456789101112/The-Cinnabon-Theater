@@ -16,12 +16,21 @@ export default function UserPanelPage() {
                     {ticket.price} <br />
                     {ticket.startTime} <br />
                     {ticket.movieName} <br />
-                    {ticket.seatNumber} <br />
-                    {ticket.row}
+                    {ticket.seatNumber}
+                    {ticket.row} <br />
                     {ticket.roomNumber} <br />
                     {ticket.duration} <br />
-                    {ticket.reserved ? "Bilet aktywny" : "Bilet zarchiwizowany"} <br />
-                    {ticket.userEmail} <br /> <br />
+                    {ticket.userEmail} <br />
+                    {ticket.reserved && (
+                        <button onClick={() => vm.handleTicketRefund(ticket.id)}>
+                            Refund ticket
+                        </button>
+                    )} <br />
+                    <button
+                        onClick={() => vm.handleTicketPdf(ticket.id)}
+                    >
+                        Download ticket receipt
+                    </button>
                 </div>
             ))}
 

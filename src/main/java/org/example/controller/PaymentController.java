@@ -1,5 +1,6 @@
 package org.example.controller;
 
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.example.Dto.CreateTicketDto;
 import org.example.Dto.TicketResponseDto;
@@ -40,5 +41,30 @@ public class PaymentController {
     public List<TicketUserResponseDto> getAllUserTickets() {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
         return ticketService.getAllUserTickets(email);
+    }
+
+    @GetMapping("/{id}/pdf")
+    public void generateTicketPdf(
+            @PathVariable("id") long id,
+            HttpServletResponse response) {
+
+        String email = SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getName();
+
+        ticketService.generateTicketPdf(id, email, response);
+    }
+
+    @DeleteMapping("/refund/{id}")
+    public ResponseEntity<Void> refundTicket(@PathVariable("id") long id) {
+
+        String email = SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getName();
+
+        ticketService.refundTicket(id, email);
+        return ResponseEntity.noContent().build();
     }
 }

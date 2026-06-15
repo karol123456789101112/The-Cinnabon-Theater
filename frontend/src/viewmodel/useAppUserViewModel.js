@@ -1,5 +1,5 @@
 import {useEffect, useState} from "react";
-import {getUser, addUser, editUser, getAllUserTickets} from "../model/userApi";
+import {getUser, addUser, editUser, getAllUserTickets, generateTicketPdf, refundTicket} from "../model/userApi";
 
 export function useAppUserViewModel() {
     const [form, setForm] = useState({
@@ -109,6 +109,39 @@ export function useAppUserViewModel() {
         }
     }
 
+    const handleTicketPdf = async (ticketId) => {
+        try {
+            const blob = await generateTicketPdf(ticketId);
+
+            const url = window.URL.createObjectURL(blob);
+
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `ticket-${ticketId}.pdf`;
+
+            document.body.appendChild(a);
+            a.click();
+
+            a.remove();
+            window.URL.revokeObjectURL(url);
+
+        } catch (err) {
+            console.error("Error while generating pdf: " + err);
+        }
+    };
+
+    const handleTicketRefund = async (id) => {
+        try {
+            setLoading(true);
+            await refundTicket(id);
+            setAllTickets(prev => prev.filter(t => t.id !== id));
+        } catch (err) {
+            console.error("Error while fetching tickets: " + err);
+        } finally {
+            setLoading(false)
+        }
+    }
+
     useEffect(() => {
         fetchTickets();
     }, []);
@@ -123,6 +156,8 @@ export function useAppUserViewModel() {
         submit,
         submitEdit,
         startEditing,
-        cancelEditing
+        cancelEditing,
+        handleTicketPdf,
+        handleTicketRefund
     };
 }

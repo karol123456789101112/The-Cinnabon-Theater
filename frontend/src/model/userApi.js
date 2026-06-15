@@ -83,3 +83,37 @@ export const getAllUserTickets = async () => {
 
     return response.json();
 }
+
+export const generateTicketPdf = async (ticketId) => {
+    const token = localStorage.getItem('token');
+
+    const response = await fetch(`http://localhost:8081/tickets/${ticketId}/pdf`, {
+        method: 'GET',
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to get ticket PDF");
+    }
+
+    return await response.blob();
+};
+
+export const refundTicket = async (ticketId) => {
+    const token = localStorage.getItem('token');
+
+    const response = await fetch(`http://localhost:8081/tickets/refund/${ticketId}`, {
+        method: 'DELETE',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+        }
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to refund ticket");
+    }
+
+};

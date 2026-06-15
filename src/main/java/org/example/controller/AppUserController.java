@@ -1,5 +1,6 @@
 package org.example.controller;
 
+import jakarta.validation.Valid;
 import org.example.Dto.AppUserDto;
 import org.example.Dto.AppUserResponseDto;
 import org.example.Dto.AppUserViewDto;
@@ -23,8 +24,6 @@ import java.util.List;
 @CrossOrigin(origins = "http://localhost:3000")
 public class AppUserController {
 
-    private static final Logger log = LoggerFactory.getLogger(AppUserController.class);
-
     private final AppUserService appUserService;
     private final ReCaptchaService reCaptchaService;
 
@@ -35,7 +34,7 @@ public class AppUserController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<?> registerUser(@RequestBody AppUserDto dto) {
+    public ResponseEntity<?> registerUser(@RequestBody @Valid AppUserDto dto) {
 
         if (!reCaptchaService.verify(dto.recaptchaToken())) {
 
