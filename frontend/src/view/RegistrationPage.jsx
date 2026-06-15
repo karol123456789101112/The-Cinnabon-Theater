@@ -2,64 +2,122 @@ import React, { useState } from "react";
 import { useAppUserViewModel } from "../viewmodel/useAppUserViewModel";
 import ReCAPTCHA from "react-google-recaptcha";
 
+import {
+    Container,
+    Paper,
+    Typography,
+    TextField,
+    Button,
+    Stack,
+    Alert,
+    Box
+} from "@mui/material";
+import AppHeader from "./components/AppHeader";
+
 export default function RegistrationPage() {
     const vm = useAppUserViewModel();
-
     const [recaptchaToken, setRecaptchaToken] = useState("");
 
     return (
-        <div>
-            <h1>App user info</h1>
+        <>
+            <AppHeader />
+            <Container maxWidth="sm" sx={{ mt: 8, mb: 8 }}>
+                <Paper elevation={6} sx={{ p: 4, borderRadius: 3 }}>
 
-            <input
-                placeholder="First name"
-                value={vm.form.firstName}
-                onChange={e => vm.updateField("firstName", e.target.value)}
-            />
+                    <Stack spacing={3}>
 
-            <input
-                placeholder="Last name"
-                value={vm.form.lastName}
-                onChange={e => vm.updateField("lastName", e.target.value)}
-            />
+                        {/* TITLE */}
+                        <Typography variant="h4" textAlign="center" fontWeight="bold">
+                            Rejestracja
+                        </Typography>
 
-            <input
-                placeholder="Email"
-                value={vm.form.email}
-                onChange={e => vm.updateField("email", e.target.value)}
-            />
+                        {/* ERROR */}
+                        {vm.error && (
+                            <Alert severity="error">
+                                {vm.error}
+                            </Alert>
+                        )}
 
-            <input
-                placeholder="Telephone"
-                value={vm.form.telephone}
-                onChange={e => vm.updateField("telephone", e.target.value)}
-            />
+                        {/* FORM */}
+                        <Stack spacing={2}>
 
-            <input
-                type="password"
-                placeholder="Password"
-                value={vm.form.password}
-                onChange={e => vm.updateField("password", e.target.value)}
-            />
+                            <TextField
+                                label="Imię"
+                                fullWidth
+                                value={vm.form.firstName}
+                                onChange={e => vm.updateField("firstName", e.target.value)}
+                            />
 
-            <input
-                type="password"
-                placeholder="Confirm password"
-                value={vm.form.confirmPassword}
-                onChange={e => vm.updateField("confirmPassword", e.target.value)}
-            />
+                            <TextField
+                                label="Nazwisko"
+                                fullWidth
+                                value={vm.form.lastName}
+                                onChange={e => vm.updateField("lastName", e.target.value)}
+                            />
 
-            <ReCAPTCHA
-                sitekey="6LcNEfksAAAAALRBy0oP3vWUAXnKWMzqVHQgJE4q"
-                onChange={(token) => setRecaptchaToken(token || "")}
-            />
+                            <TextField
+                                label="Email"
+                                fullWidth
+                                type="email"
+                                value={vm.form.email}
+                                onChange={e => vm.updateField("email", e.target.value)}
+                            />
 
-            <button onClick={() => vm.submit(recaptchaToken)}>
-                Register
-            </button>
+                            <TextField
+                                label="Telefon"
+                                fullWidth
+                                value={vm.form.telephone}
+                                onChange={e => vm.updateField("telephone", e.target.value)}
+                            />
 
-            {vm.loading && <p>Loading...</p>}
-            {vm.error && <p style={{ color: "red" }}>{vm.error}</p>}
-        </div>
+                            <TextField
+                                label="Hasło"
+                                type="password"
+                                fullWidth
+                                value={vm.form.password}
+                                onChange={e => vm.updateField("password", e.target.value)}
+                            />
+
+                            <TextField
+                                label="Potwierdź hasło"
+                                type="password"
+                                fullWidth
+                                value={vm.form.confirmPassword}
+                                onChange={e => vm.updateField("confirmPassword", e.target.value)}
+                            />
+
+                            {/* CAPTCHA */}
+                            <Box sx={{ display: "flex", justifyContent: "center", mt: 1 }}>
+                                <ReCAPTCHA
+                                    sitekey="6LcNEfksAAAAALRBy0oP3vWUAXnKWMzqVHQgJE4q"
+                                    onChange={(token) => setRecaptchaToken(token || "")}
+                                />
+                            </Box>
+
+                            {/* BUTTON */}
+                            <Button
+                                variant="contained"
+                                size="large"
+                                fullWidth
+                                onClick={() => vm.submit(recaptchaToken)}
+                                disabled={vm.loading}
+                            >
+                                {vm.loading ? "Rejestrowanie..." : "Zarejestruj się"}
+                            </Button>
+
+                            {/* LOADING / INFO */}
+                            {vm.loading && (
+                                <Alert severity="info">
+                                    Tworzenie konta...
+                                </Alert>
+                            )}
+
+                        </Stack>
+
+                    </Stack>
+
+                </Paper>
+            </Container>
+        </>
     );
 }
