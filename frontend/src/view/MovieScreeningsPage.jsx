@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { useMovieScreeningViewModel } from "../viewmodel/useMovieScreeningViewModel";
-import { useAuth } from "../security/authContext";
 import AppHeader from "./components/AppHeader";
 
 import {
@@ -9,21 +8,19 @@ import {
     Stack,
     Typography,
     Chip,
-    Box,
-    AppBar,
-    Toolbar,
-    Button
+    Box
 } from "@mui/material";
+
+import { useTranslation } from "react-i18next";
 
 export default function MovieScreeningsPage() {
     const vm = useMovieScreeningViewModel();
-    const { isAuthenticated, userRole, firstName, logout } = useAuth();
+    const { t } = useTranslation();
 
     return (
         <>
             <AppHeader />
 
-            {/* CONTENT */}
             <Container maxWidth="md" sx={{ py: 4 }}>
                 <Stack spacing={4}>
                     {vm.movieScreenings.map(day => (
@@ -45,11 +42,12 @@ export default function MovieScreeningsPage() {
                                             </Typography>
 
                                             <Typography variant="body2" color="text.secondary">
-                                                Gatunki: {movie.genres?.join(", ")}
+                                                {t("movie.genres")}:{" "}
+                                                {movie.genres?.map(g => t(`genres.${g}`)).join(", ")}
                                             </Typography>
 
                                             <Typography variant="body2" color="text.secondary">
-                                                Długość: {movie.duration} minutes
+                                                {t("movie.duration")}: {movie.duration} {t("minutes")}
                                             </Typography>
 
                                             <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, mt: 1 }}>
@@ -68,7 +66,7 @@ export default function MovieScreeningsPage() {
                                                             label={
                                                                 `${screening.time.slice(0, 5)}${
                                                                     sameTimeCount > 1
-                                                                        ? ` (Sala ${screening.roomNumber})`
+                                                                        ? ` (${t("screening.room")} ${screening.roomNumber})`
                                                                         : ""
                                                                 }`
                                                             }

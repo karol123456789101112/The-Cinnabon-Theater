@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 import {
     Paper,
@@ -16,23 +17,25 @@ import {
 } from "@mui/material";
 
 export default function AddMovieForm({
-         form,
-         genres,
-         onChange,
-         onSubmit
-     }) {
+                                         form,
+                                         genres,
+                                         onChange,
+                                         onSubmit
+                                     }) {
+    const { t } = useTranslation();
+
     return (
         <Paper elevation={4} sx={{ p: 3 }}>
 
             <Typography variant="h6" gutterBottom>
-                Add movie
+                {t("movie.addTitle")}
             </Typography>
 
             <Stack spacing={2}>
 
                 {/* NAME */}
                 <TextField
-                    label="Movie name"
+                    label={t("movie.name")}
                     value={form.name}
                     onChange={(e) =>
                         onChange("name", e.target.value)
@@ -42,7 +45,7 @@ export default function AddMovieForm({
 
                 {/* DURATION */}
                 <TextField
-                    label="Duration (minutes)"
+                    label={t("movie.duration")}
                     type="number"
                     value={form.duration}
                     onChange={(e) =>
@@ -53,7 +56,7 @@ export default function AddMovieForm({
 
                 {/* GENRES */}
                 <FormControl fullWidth>
-                    <InputLabel>Genres</InputLabel>
+                    <InputLabel>{t("movie.genres")}</InputLabel>
 
                     <Select
                         multiple
@@ -62,7 +65,7 @@ export default function AddMovieForm({
                             const values = e.target.value;
                             onChange("genreIds", values);
                         }}
-                        input={<OutlinedInput label="Genres" />}
+                        input={<OutlinedInput label={t("movie.genres")} />}
                         renderValue={(selected) => (
                             <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
                                 {selected.map((value) => {
@@ -70,7 +73,7 @@ export default function AddMovieForm({
                                     return (
                                         <Chip
                                             key={value}
-                                            label={genre?.name || value}
+                                            label={t('genres.' + genre?.name) || value}
                                             size="small"
                                         />
                                     );
@@ -83,7 +86,7 @@ export default function AddMovieForm({
                                 key={genre.id}
                                 value={genre.id}
                             >
-                                {genre.name}
+                                {t('genres.' + genre.name)}
                             </MenuItem>
                         ))}
                     </Select>
@@ -95,7 +98,7 @@ export default function AddMovieForm({
                     size="large"
                     onClick={onSubmit}
                 >
-                    Add movie
+                    {t("movie.add")}
                 </Button>
 
             </Stack>

@@ -26,6 +26,7 @@ public class AppUser {
     @Column(unique = true)
     private String email;
 
+    @NotNull
     @Size(min=9, max=9)
     private String telephone;
 

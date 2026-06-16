@@ -12,9 +12,12 @@ import {
 } from "@mui/material";
 import AppHeader from "./components/AppHeader";
 import React from "react";
+import {useTranslation} from "react-i18next";
+import { Link } from "react-router-dom";
 
 export default function LoginPage() {
     const vm = useLoginViewModel();
+    const { t } = useTranslation();
 
     return (
         <>
@@ -32,7 +35,7 @@ export default function LoginPage() {
 
                         {/* TITLE */}
                         <Typography variant="h4" textAlign="center" fontWeight="bold">
-                            Logowanie
+                            {t("auth.loginTitle")}
                         </Typography>
 
                         {/* ERROR */}
@@ -55,7 +58,7 @@ export default function LoginPage() {
                                 />
 
                                 <TextField
-                                    label="Hasło"
+                                    label={t("auth.password")}
                                     type="password"
                                     fullWidth
                                     value={vm.password}
@@ -69,24 +72,30 @@ export default function LoginPage() {
                                     disabled={vm.loading}
                                     size="large"
                                 >
-                                    {vm.loading ? "Logowanie..." : "Zaloguj"}
+                                    {vm.loading ? t("auth.loggingIn") : t("auth.login")}
                                 </Button>
+
+                                <Typography
+                                    variant="body2"
+                                    textAlign="center"
+                                    color="text.secondary"
+                                >
+                                    {t("auth.noAccount")}{" "}
+                                    <Typography
+                                        component={Link}
+                                        to="/register"
+                                        sx={{
+                                            textDecoration: "none",
+                                            fontWeight: "bold",
+                                            color: "primary.main"
+                                        }}
+                                    >
+                                        {t("auth.signUpHere")}
+                                    </Typography>
+                                </Typography>
 
                             </Stack>
                         </Box>
-
-                        {/* LOGOUT */}
-                        {vm.isAuthenticated && (
-                            <Button
-                                variant="outlined"
-                                color="error"
-                                fullWidth
-                                onClick={vm.handleLogout}
-                            >
-                                Wyloguj
-                            </Button>
-                        )}
-
                     </Stack>
                 </Paper>
             </Container>

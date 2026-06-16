@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 import {
     Paper,
@@ -17,24 +18,26 @@ import {
 } from "@mui/material";
 
 export default function MovieList({
-          movies,
-          genres,
+                                      movies,
+                                      genres,
 
-          editingMovieId,
-          editMovieForm,
+                                      editingMovieId,
+                                      editMovieForm,
 
-          onDelete,
-          onStartEditing,
-          onCancelEditing,
-          onSubmit,
+                                      onDelete,
+                                      onStartEditing,
+                                      onCancelEditing,
+                                      onSubmit,
 
-          onUpdateField,
-      }) {
+                                      onUpdateField,
+                                  }) {
+    const { t } = useTranslation();
+
     return (
         <Paper elevation={4} sx={{ p: 3 }}>
 
             <Typography variant="h6" gutterBottom>
-                Movies
+                {t("movies.title")}
             </Typography>
 
             <Stack spacing={2}>
@@ -62,7 +65,7 @@ export default function MovieList({
                                         </Typography>
 
                                         <Typography variant="body2">
-                                            {movie.duration} min
+                                            {movie.duration} {t("movies.minutes")}
                                         </Typography>
                                     </Box>
 
@@ -71,7 +74,7 @@ export default function MovieList({
                                             color="error"
                                             onClick={() => onDelete(movie.id)}
                                         >
-                                            Usuń
+                                            {t("movies.delete")}
                                         </Button>
 
                                         <Button
@@ -80,7 +83,7 @@ export default function MovieList({
                                                 onStartEditing(movie)
                                             }
                                         >
-                                            Edytuj
+                                            {t("movies.edit")}
                                         </Button>
                                     </Stack>
                                 </Stack>
@@ -93,7 +96,7 @@ export default function MovieList({
                                         <Stack spacing={2}>
 
                                             <TextField
-                                                label="Name"
+                                                label={t("movies.name")}
                                                 value={editMovieForm.name}
                                                 onChange={(e) =>
                                                     onUpdateField(
@@ -105,11 +108,9 @@ export default function MovieList({
                                             />
 
                                             <TextField
-                                                label="Duration"
+                                                label={t("movies.duration")}
                                                 type="number"
-                                                value={
-                                                    editMovieForm.duration
-                                                }
+                                                value={editMovieForm.duration}
                                                 onChange={(e) =>
                                                     onUpdateField(
                                                         "duration",
@@ -121,13 +122,13 @@ export default function MovieList({
 
                                             {/* GENRES MULTI SELECT */}
                                             <FormControl fullWidth>
-                                                <InputLabel>Genres</InputLabel>
+                                                <InputLabel>
+                                                    {t("movies.genres")}
+                                                </InputLabel>
 
                                                 <Select
                                                     multiple
-                                                    value={
-                                                        editMovieForm.genreIds
-                                                    }
+                                                    value={editMovieForm.genreIds}
                                                     onChange={(e) =>
                                                         onUpdateField(
                                                             "genreIds",
@@ -135,38 +136,30 @@ export default function MovieList({
                                                         )
                                                     }
                                                     input={
-                                                        <OutlinedInput label="Genres" />
+                                                        <OutlinedInput
+                                                            label={t("movies.genres")}
+                                                        />
                                                     }
                                                     renderValue={(selected) => (
-                                                        <Box
-                                                            sx={{
-                                                                display: "flex",
-                                                                flexWrap: "wrap",
-                                                                gap: 0.5,
-                                                            }}
-                                                        >
-                                                            {selected.map(
-                                                                (value) => {
-                                                                    const genre =
-                                                                        genres.find(
-                                                                            (g) =>
-                                                                                g.id ===
-                                                                                value
-                                                                        );
-
-                                                                    return (
-                                                                        <Chip
-                                                                            key={
-                                                                                value
-                                                                            }
-                                                                            label={
-                                                                                genre?.name
-                                                                            }
-                                                                            size="small"
-                                                                        />
+                                                        <Box sx={{
+                                                            display: "flex",
+                                                            flexWrap: "wrap",
+                                                            gap: 0.5
+                                                        }}>
+                                                            {selected.map((value) => {
+                                                                const genre =
+                                                                    genres.find(
+                                                                        (g) => g.id === value
                                                                     );
-                                                                }
-                                                            )}
+
+                                                                return (
+                                                                    <Chip
+                                                                        key={value}
+                                                                        label={t('genres.' + genre?.name)}
+                                                                        size="small"
+                                                                    />
+                                                                );
+                                                            })}
                                                         </Box>
                                                     )}
                                                 >
@@ -175,32 +168,27 @@ export default function MovieList({
                                                             key={genre.id}
                                                             value={genre.id}
                                                         >
-                                                            {genre.name}
+                                                            {t('genres.' + genre.name)}
                                                         </MenuItem>
                                                     ))}
                                                 </Select>
                                             </FormControl>
 
                                             {/* ACTIONS */}
-                                            <Stack
-                                                direction="row"
-                                                spacing={1}
-                                            >
+                                            <Stack direction="row" spacing={1}>
                                                 <Button
                                                     variant="contained"
                                                     onClick={onSubmit}
                                                 >
-                                                    Zapisz
+                                                    {t("movies.save")}
                                                 </Button>
 
                                                 <Button
                                                     color="error"
                                                     variant="outlined"
-                                                    onClick={
-                                                        onCancelEditing
-                                                    }
+                                                    onClick={onCancelEditing}
                                                 >
-                                                    Anuluj
+                                                    {t("movies.cancel")}
                                                 </Button>
                                             </Stack>
 

@@ -1,14 +1,15 @@
 import { AppBar, Toolbar, Typography, Button, Stack } from "@mui/material";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../security/authContext";
+import { useTranslation } from "react-i18next";
 
 export default function AppHeader() {
-    const { isAuthenticated, userRole, firstName, logout } = useAuth();
+    const { isAuthenticated, userRole, logout } = useAuth();
+    const { t, i18n } = useTranslation();
 
     return (
         <AppBar position="sticky">
             <Toolbar>
-
                 <Typography
                     component={Link}
                     to="/"
@@ -20,23 +21,19 @@ export default function AppHeader() {
                         fontWeight: "bold"
                     }}
                 >
-                    The Cinnabon Theater
+                    {t("app.name")}
                 </Typography>
 
                 <Stack direction="row" spacing={1} alignItems="center">
 
                     {isAuthenticated ? (
                         <>
-                            <Typography variant="body2" sx={{ mr: 1 }}>
-                                {firstName}
-                            </Typography>
-
                             <Button
                                 color="inherit"
                                 component={Link}
                                 to="/userPanel"
                             >
-                                Profile
+                                {t("header.profile")}
                             </Button>
 
                             {userRole === "ROLE_ADMIN" && (
@@ -45,7 +42,7 @@ export default function AppHeader() {
                                     component={Link}
                                     to="/adminPanel"
                                 >
-                                    Admin
+                                    {t("header.admin")}
                                 </Button>
                             )}
 
@@ -53,7 +50,7 @@ export default function AppHeader() {
                                 color="inherit"
                                 onClick={logout}
                             >
-                                Logout
+                                {t("header.logout")}
                             </Button>
                         </>
                     ) : (
@@ -62,12 +59,25 @@ export default function AppHeader() {
                             component={Link}
                             to="/login"
                         >
-                            Login
+                            {t("header.login")}
                         </Button>
                     )}
 
-                </Stack>
+                    <Button
+                        color="inherit"
+                        onClick={() => i18n.changeLanguage("pl")}
+                    >
+                        PL
+                    </Button>
 
+                    <Button
+                        color="inherit"
+                        onClick={() => i18n.changeLanguage("en")}
+                    >
+                        EN
+                    </Button>
+
+                </Stack>
             </Toolbar>
         </AppBar>
     );

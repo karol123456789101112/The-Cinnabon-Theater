@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 import {
     Paper,
@@ -10,14 +11,16 @@ import {
 } from "@mui/material";
 
 export default function TicketList({
-           tickets,
-           onCancel,
-       }) {
+                                       tickets,
+                                       onCancel,
+                                   }) {
+    const { t } = useTranslation();
+
     return (
         <Paper elevation={4} sx={{ p: 3 }}>
 
             <Typography variant="h6" gutterBottom>
-                Tickets
+                {t("tickets.title")}
             </Typography>
 
             <Stack spacing={2}>
@@ -37,11 +40,11 @@ export default function TicketList({
                             {/* LEFT */}
                             <Box>
                                 <Typography fontWeight="bold">
-                                    Ticket #{ticket.id}
+                                    {t("tickets.ticket")} #{ticket.id}
                                 </Typography>
 
                                 <Typography variant="body2">
-                                    User ID: {ticket.userId}
+                                    {t("tickets.userId")}: {ticket.userId}
                                 </Typography>
 
                                 <Stack direction="row" spacing={1} mt={1}>
@@ -59,7 +62,7 @@ export default function TicketList({
                                 color="error"
                                 onClick={() => onCancel(ticket.id)}
                             >
-                                Cancel
+                                {t("tickets.cancel")}
                             </Button>
 
                         </Stack>

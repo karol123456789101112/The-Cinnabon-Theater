@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 import {
     Paper,
@@ -11,29 +12,30 @@ import {
     InputLabel,
     Select,
     MenuItem,
-    Divider,
-    Chip
+    Divider
 } from "@mui/material";
 
 export default function MovieScreeningList({
-           screenings,
-           movies,
-           screeningRooms,
+                                               screenings,
+                                               movies,
+                                               screeningRooms,
 
-           editingMovieScreeningId,
-           editMovieScreeningForm,
+                                               editingMovieScreeningId,
+                                               editMovieScreeningForm,
 
-           onDelete,
-           onStartEditing,
-           onCancelEditing,
-           onSubmit,
-           onUpdateField,
-       }) {
+                                               onDelete,
+                                               onStartEditing,
+                                               onCancelEditing,
+                                               onSubmit,
+                                               onUpdateField,
+                                           }) {
+    const { t } = useTranslation();
+
     return (
         <Paper elevation={4} sx={{ p: 3 }}>
 
             <Typography variant="h6" gutterBottom>
-                Movie Screenings
+                {t("screenings.title")}
             </Typography>
 
             <Stack spacing={2}>
@@ -58,7 +60,7 @@ export default function MovieScreeningList({
                                 >
                                     <Box>
                                         <Typography fontWeight="bold">
-                                            #{screening.id}
+                                            {t("screenings.id")} #{screening.id}
                                         </Typography>
 
                                         <Typography variant="body2">
@@ -71,7 +73,7 @@ export default function MovieScreeningList({
                                             color="error"
                                             onClick={() => onDelete(screening.id)}
                                         >
-                                            Usuń
+                                            {t("screenings.delete")}
                                         </Button>
 
                                         <Button
@@ -80,7 +82,7 @@ export default function MovieScreeningList({
                                                 onStartEditing(screening)
                                             }
                                         >
-                                            Edytuj
+                                            {t("screenings.edit")}
                                         </Button>
                                     </Stack>
                                 </Stack>
@@ -93,7 +95,7 @@ export default function MovieScreeningList({
                                         <Stack spacing={2}>
 
                                             <TextField
-                                                label="Price"
+                                                label={t("screenings.price")}
                                                 type="number"
                                                 value={editMovieScreeningForm.price}
                                                 onChange={(e) =>
@@ -106,7 +108,7 @@ export default function MovieScreeningList({
                                             />
 
                                             <TextField
-                                                label="Start time"
+                                                label={t("screenings.startTime")}
                                                 type="datetime-local"
                                                 value={
                                                     editMovieScreeningForm.startTime
@@ -124,12 +126,14 @@ export default function MovieScreeningList({
                                             />
 
                                             <FormControl fullWidth>
-                                                <InputLabel>Movie</InputLabel>
+                                                <InputLabel>
+                                                    {t("screenings.movie")}
+                                                </InputLabel>
                                                 <Select
                                                     value={
                                                         editMovieScreeningForm.movieId ?? ""
                                                     }
-                                                    label="Movie"
+                                                    label={t("screenings.movie")}
                                                     onChange={(e) =>
                                                         onUpdateField(
                                                             "movieId",
@@ -149,13 +153,15 @@ export default function MovieScreeningList({
                                             </FormControl>
 
                                             <FormControl fullWidth>
-                                                <InputLabel>Room</InputLabel>
+                                                <InputLabel>
+                                                    {t("screenings.room")}
+                                                </InputLabel>
                                                 <Select
                                                     value={
                                                         editMovieScreeningForm.screeningRoomId ??
                                                         ""
                                                     }
-                                                    label="Room"
+                                                    label={t("screenings.room")}
                                                     onChange={(e) =>
                                                         onUpdateField(
                                                             "screeningRoomId",
@@ -168,7 +174,7 @@ export default function MovieScreeningList({
                                                             key={sr.id}
                                                             value={sr.id}
                                                         >
-                                                            Sala {sr.roomNumber}
+                                                            {t("screenings.room")} {sr.roomNumber}
                                                         </MenuItem>
                                                     ))}
                                                 </Select>
@@ -180,7 +186,7 @@ export default function MovieScreeningList({
                                                     variant="contained"
                                                     onClick={onSubmit}
                                                 >
-                                                    Zapisz
+                                                    {t("screenings.save")}
                                                 </Button>
 
                                                 <Button
@@ -188,7 +194,7 @@ export default function MovieScreeningList({
                                                     variant="outlined"
                                                     onClick={onCancelEditing}
                                                 >
-                                                    Anuluj
+                                                    {t("screenings.cancel")}
                                                 </Button>
                                             </Stack>
 
