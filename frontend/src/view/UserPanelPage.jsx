@@ -1,5 +1,7 @@
 import React from "react";
 import { useAppUserViewModel } from "../viewmodel/useAppUserViewModel";
+import AppHeader from "./components/AppHeader";
+import { useTranslation } from "react-i18next";
 
 import {
     Container,
@@ -12,31 +14,41 @@ import {
     Alert,
     TextField
 } from "@mui/material";
-import AppHeader from "./components/AppHeader";
 
 export default function UserPanelPage() {
     const vm = useAppUserViewModel();
+    const { t } = useTranslation();
 
     return (
         <>
             <AppHeader />
+
             <Container maxWidth="md" sx={{ py: 4 }}>
 
                 <Stack spacing={3}>
 
                     {/* HEADER */}
                     <Typography variant="h4" fontWeight="bold">
-                        Panel użytkownika
+                        {t("userPanel.title")}
                     </Typography>
 
                     {/* ERROR / LOADING */}
-                    {vm.error && <Alert severity="error">{vm.error}</Alert>}
-                    {vm.loading && <Alert severity="info">Loading...</Alert>}
+                    {vm.error && (
+                        <Alert severity="error">
+                            {vm.error}
+                        </Alert>
+                    )}
+
+                    {vm.loading && (
+                        <Alert severity="info">
+                            {t("common.loading")}
+                        </Alert>
+                    )}
 
                     {/* TICKETS */}
                     <Paper elevation={4} sx={{ p: 3, borderRadius: 3 }}>
                         <Typography variant="h6" gutterBottom>
-                            Twoje bilety
+                            {t("userPanel.yourTickets")}
                         </Typography>
 
                         <Stack spacing={2}>
@@ -53,15 +65,15 @@ export default function UserPanelPage() {
                                         </Typography>
 
                                         <Typography variant="body2" color="text.secondary">
-                                            Data: {ticket.startTime.replace("T", " ")}
+                                            {t("ticket.data")}: {ticket.startTime.replace("T", " ")}
                                         </Typography>
 
                                         <Typography variant="body2">
-                                            Rząd: {ticket.row} | Miejsce: {ticket.seatNumber} | Sala: {ticket.roomNumber}
+                                            {t("ticket.row")}: {ticket.row} | {t("ticket.seat")}: {ticket.seatNumber} | {t("ticket.room")}: {ticket.roomNumber}
                                         </Typography>
 
                                         <Typography variant="body2">
-                                            Cena: {ticket.price} zł | Czas trwania: {ticket.duration} min
+                                            {t("ticket.price")}: {ticket.price} zł | {t("ticket.duration")}: {ticket.duration} min
                                         </Typography>
 
                                         <Typography variant="caption" color="text.secondary">
@@ -78,7 +90,7 @@ export default function UserPanelPage() {
                                                     color="error"
                                                     onClick={() => vm.handleTicketRefund(ticket.id)}
                                                 >
-                                                    Refund
+                                                    {t("ticket.refund")}
                                                 </Button>
                                             )}
 
@@ -86,7 +98,7 @@ export default function UserPanelPage() {
                                                 variant="contained"
                                                 onClick={() => vm.handleTicketPdf(ticket.id)}
                                             >
-                                                Download PDF
+                                                {t("ticket.downloadPdf")}
                                             </Button>
 
                                         </Stack>
@@ -102,18 +114,18 @@ export default function UserPanelPage() {
                         <Stack spacing={2}>
 
                             <Typography variant="h6">
-                                Profil użytkownika
+                                {t("userPanel.profile")}
                             </Typography>
 
                             {!vm.showEditForm ? (
                                 <Button variant="contained" onClick={vm.startEditing}>
-                                    Edytuj dane
+                                    {t("userPanel.edit")}
                                 </Button>
                             ) : (
                                 <Stack spacing={2}>
 
                                     <TextField
-                                        label="Imię"
+                                        label={t("form.firstName")}
                                         value={vm.form.firstName}
                                         onChange={e =>
                                             vm.updateField("firstName", e.target.value)
@@ -121,7 +133,7 @@ export default function UserPanelPage() {
                                     />
 
                                     <TextField
-                                        label="Nazwisko"
+                                        label={t("form.lastName")}
                                         value={vm.form.lastName}
                                         onChange={e =>
                                             vm.updateField("lastName", e.target.value)
@@ -129,7 +141,7 @@ export default function UserPanelPage() {
                                     />
 
                                     <TextField
-                                        label="Email"
+                                        label={t("form.email")}
                                         value={vm.form.email}
                                         onChange={e =>
                                             vm.updateField("email", e.target.value)
@@ -137,7 +149,7 @@ export default function UserPanelPage() {
                                     />
 
                                     <TextField
-                                        label="Telefon"
+                                        label={t("form.phone")}
                                         value={vm.form.telephone}
                                         onChange={e =>
                                             vm.updateField("telephone", e.target.value)
@@ -145,7 +157,7 @@ export default function UserPanelPage() {
                                     />
 
                                     <TextField
-                                        label="Hasło"
+                                        label={t("form.password")}
                                         type="password"
                                         value={vm.form.password}
                                         onChange={e =>
@@ -154,7 +166,7 @@ export default function UserPanelPage() {
                                     />
 
                                     <TextField
-                                        label="Potwierdź hasło"
+                                        label={t("form.confirmPassword")}
                                         type="password"
                                         value={vm.form.confirmPassword}
                                         onChange={e =>
@@ -167,7 +179,7 @@ export default function UserPanelPage() {
                                             variant="contained"
                                             onClick={vm.submitEdit}
                                         >
-                                            Save
+                                            {t("userPanel.save")}
                                         </Button>
 
                                         <Button
@@ -175,7 +187,7 @@ export default function UserPanelPage() {
                                             color="error"
                                             onClick={vm.cancelEditing}
                                         >
-                                            Cancel
+                                            {t("userPanel.cancel")}
                                         </Button>
                                     </Stack>
 

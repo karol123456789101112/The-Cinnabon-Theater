@@ -1,6 +1,8 @@
 import React, { useState } from "react";
-import { useAppUserViewModel } from "../viewmodel/useAppUserViewModel";
 import ReCAPTCHA from "react-google-recaptcha";
+
+import { useAppUserViewModel } from "../viewmodel/useAppUserViewModel";
+import AppHeader from "./components/AppHeader";
 
 import {
     Container,
@@ -12,110 +14,138 @@ import {
     Alert,
     Box
 } from "@mui/material";
-import AppHeader from "./components/AppHeader";
+
+import { useTranslation } from "react-i18next";
 
 export default function RegistrationPage() {
     const vm = useAppUserViewModel();
+    const { t } = useTranslation();
+
     const [recaptchaToken, setRecaptchaToken] = useState("");
 
     return (
         <>
             <AppHeader />
+
             <Container maxWidth="sm" sx={{ mt: 8, mb: 8 }}>
                 <Paper elevation={6} sx={{ p: 4, borderRadius: 3 }}>
-
                     <Stack spacing={3}>
 
-                        {/* TITLE */}
                         <Typography variant="h4" textAlign="center" fontWeight="bold">
-                            Rejestracja
+                            {t("auth.registerTitle")}
                         </Typography>
 
-                        {/* ERROR */}
                         {vm.error && (
                             <Alert severity="error">
                                 {vm.error}
                             </Alert>
                         )}
 
-                        {/* FORM */}
                         <Stack spacing={2}>
 
                             <TextField
-                                label="Imię"
-                                fullWidth
+                                label={t("auth.firstName")}
                                 value={vm.form.firstName}
-                                onChange={e => vm.updateField("firstName", e.target.value)}
+                                onChange={(e) =>
+                                    vm.handleChange("firstName", e.target.value)
+                                }
+                                error={!!vm.errors.firstName}
+                                helperText={vm.errors.firstName}
+                                fullWidth
                             />
 
                             <TextField
-                                label="Nazwisko"
-                                fullWidth
+                                label={t("auth.lastName")}
                                 value={vm.form.lastName}
-                                onChange={e => vm.updateField("lastName", e.target.value)}
+                                onChange={(e) =>
+                                    vm.handleChange("lastName", e.target.value)
+                                }
+                                error={!!vm.errors.lastName}
+                                helperText={vm.errors.lastName}
+                                fullWidth
                             />
 
                             <TextField
-                                label="Email"
-                                fullWidth
-                                type="email"
+                                label={t("auth.email")}
                                 value={vm.form.email}
-                                onChange={e => vm.updateField("email", e.target.value)}
+                                onChange={(e) =>
+                                    vm.handleChange("email", e.target.value)
+                                }
+                                error={!!vm.errors.email}
+                                helperText={vm.errors.email}
+                                fullWidth
                             />
 
                             <TextField
-                                label="Telefon"
-                                fullWidth
+                                label={t("auth.phone")}
                                 value={vm.form.telephone}
-                                onChange={e => vm.updateField("telephone", e.target.value)}
+                                onChange={(e) =>
+                                    vm.handleChange("telephone", e.target.value)
+                                }
+                                error={!!vm.errors.telephone}
+                                helperText={vm.errors.telephone}
+                                fullWidth
                             />
 
                             <TextField
-                                label="Hasło"
+                                label={t("auth.password")}
                                 type="password"
-                                fullWidth
                                 value={vm.form.password}
-                                onChange={e => vm.updateField("password", e.target.value)}
+                                onChange={(e) =>
+                                    vm.handleChange("password", e.target.value)
+                                }
+                                error={!!vm.errors.password}
+                                helperText={vm.errors.password}
+                                fullWidth
                             />
 
                             <TextField
-                                label="Potwierdź hasło"
+                                label={t("auth.confirmPassword")}
                                 type="password"
-                                fullWidth
                                 value={vm.form.confirmPassword}
-                                onChange={e => vm.updateField("confirmPassword", e.target.value)}
+                                onChange={(e) =>
+                                    vm.handleChange("confirmPassword", e.target.value)
+                                }
+                                error={!!vm.errors.confirmPassword}
+                                helperText={vm.errors.confirmPassword}
+                                fullWidth
                             />
 
-                            {/* CAPTCHA */}
-                            <Box sx={{ display: "flex", justifyContent: "center", mt: 1 }}>
+                            <Box sx={{ display: "flex", justifyContent: "center" }}>
                                 <ReCAPTCHA
                                     sitekey="6LcNEfksAAAAALRBy0oP3vWUAXnKWMzqVHQgJE4q"
-                                    onChange={(token) => setRecaptchaToken(token || "")}
+                                    onChange={(token) =>
+                                        setRecaptchaToken(token || "")
+                                    }
                                 />
                             </Box>
 
-                            {/* BUTTON */}
+                            {vm.errors.recaptcha && (
+                                <Alert severity="error">
+                                    {vm.errors.recaptcha}
+                                </Alert>
+                            )}
+
                             <Button
                                 variant="contained"
                                 size="large"
                                 fullWidth
-                                onClick={() => vm.submit(recaptchaToken)}
+                                onClick={() => vm.handleSubmit(recaptchaToken)}
                                 disabled={vm.loading}
                             >
-                                {vm.loading ? "Rejestrowanie..." : "Zarejestruj się"}
+                                {vm.loading
+                                    ? t("auth.registering")
+                                    : t("auth.register")}
                             </Button>
 
-                            {/* LOADING / INFO */}
                             {vm.loading && (
                                 <Alert severity="info">
-                                    Tworzenie konta...
+                                    {t("auth.creatingAccount")}
                                 </Alert>
                             )}
 
                         </Stack>
-
                     </Stack>
-
                 </Paper>
             </Container>
         </>

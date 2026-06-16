@@ -1,5 +1,7 @@
-import {useEffect, useState} from "react";
+import React, {useEffect, useState} from "react";
 import {getUser, addUser, editUser, getAllUserTickets, generateTicketPdf, refundTicket} from "../model/userApi";
+import {useNavigate} from "react-router-dom";
+import {useTranslation} from "react-i18next";
 
 export function useAppUserViewModel() {
     const [form, setForm] = useState({
@@ -15,25 +17,15 @@ export function useAppUserViewModel() {
     const [allTickets, setAllTickets] = useState([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
+    const { t } = useTranslation();
+    const [errors, setErrors] = useState({});
+    const navigate = useNavigate();
 
     function updateField(field, value) {
         setForm(prev => ({
             ...prev,
             [field]: value
         }));
-    }
-
-    async function submit(recaptchaToken) {
-        setLoading(true);
-        setError(null);
-
-        try {
-            await addUser(form, recaptchaToken);
-        } catch (e) {
-            setError("Błąd podczas wysyłania formularza");
-        } finally {
-            setLoading(false);
-        }
     }
 
     async function submitEdit() {
@@ -147,18 +139,123 @@ export function useAppUserViewModel() {
         fetchTickets();
     }, []);
 
+    const validators = {
+        firstName: (value) => {
+            const regex = /^[A-Z][a-zA-Z-]{0,19}$/;
+            return regex.test(value)
+                ? ""
+                : t("validation.firstName");
+        },
+
+        lastName: (value) => {
+            const regex = /^[A-Z][a-zA-Z-]{0,39}$/;
+            return regex.test(value)
+                ? ""
+                : t("validation.lastName");
+        },
+
+        email: (value) => {
+            if (!value) return t("validation.email");
+            const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+            return ok ? "" : t("validation.emailFormat");
+        },
+
+        telephone: (value) => {
+            return /^\d{9}$/.test(value)
+                ? ""
+                : t("validation.phone");
+        },
+
+        password: (value) => {
+            const regex =
+                /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,30}$/;
+
+            return regex.test(value)
+                ? ""
+                : t("validation.password");
+        },
+
+        confirmPassword: (value, form) => {
+            return value === form.password
+                ? ""
+                : t("validation.confirmPassword");
+        }
+    };
+
+    const validateField = (name, value, form) => {
+        const validator = validators[name];
+        if (!validator) return "";
+
+        if (name === "confirmPassword") {
+            return validator(value, form);
+        }
+
+        return validator(value);
+    };
+
+    const handleChange = (field, value) => {
+        const updatedForm = {
+            ...form,
+            [field]: value
+        };
+
+        setForm(updatedForm);
+
+        setErrors((prev) => {
+            const newErrors = { ...prev };
+
+            newErrors[field] = validateField(field, value, updatedForm);
+
+            if (field === "password") {
+                newErrors.confirmPassword = validateField(
+                    "confirmPassword",
+                    updatedForm.confirmPassword,
+                    updatedForm
+                );
+            }
+
+            return newErrors;
+        });
+    };
+
+    const handleSubmit = async (recaptchaToken) => {
+        const hasErrors = Object.values(errors).some((e) => e);
+
+        if (hasErrors || !recaptchaToken) {
+            setErrors((prev) => ({
+                ...prev,
+                recaptcha: !recaptchaToken ? t("validation.recaptcha") : ""
+            }));
+            return;
+        }
+
+        setLoading(true);
+        setError(null);
+
+        try {
+            await addUser(form, recaptchaToken);
+            navigate('/login');
+        } catch (e) {
+            setError("Błąd podczas wysyłania formularza");
+        } finally {
+            setLoading(false);
+        }
+    };
+
     return {
         form,
         loading,
         showEditForm,
         allTickets,
         error,
-        updateField,
-        submit,
+        errors,
         submitEdit,
         startEditing,
         cancelEditing,
         handleTicketPdf,
-        handleTicketRefund
+        handleTicketRefund,
+        handleSubmit,
+        handleChange,
+        updateField
     };
 }

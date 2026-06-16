@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 import {
     Paper,
@@ -6,16 +7,17 @@ import {
     Stack,
     Box,
     Button,
-    Chip,
-    Divider
+    Chip
 } from "@mui/material";
 
 export default function UserList({ users, onDeleteUser, onToggleRole }) {
+    const { t } = useTranslation();
+
     return (
         <Paper elevation={4} sx={{ p: 3 }}>
 
             <Typography variant="h6" gutterBottom>
-                Users
+                {t("users.title")}
             </Typography>
 
             <Stack spacing={2}>
@@ -44,7 +46,7 @@ export default function UserList({ users, onDeleteUser, onToggleRole }) {
 
                                 <Stack direction="row" spacing={1} mt={1}>
                                     <Chip
-                                        label={`ID: ${user.id}`}
+                                        label={`${t("users.id")}: ${user.id}`}
                                         size="small"
                                     />
 
@@ -67,14 +69,14 @@ export default function UserList({ users, onDeleteUser, onToggleRole }) {
                                     color="error"
                                     onClick={() => onDeleteUser(user.id)}
                                 >
-                                    Usuń
+                                    {t("users.delete")}
                                 </Button>
 
                                 <Button
                                     variant="contained"
                                     onClick={() => onToggleRole(user.id)}
                                 >
-                                    Zmień rolę
+                                    {t("users.changeRole")}
                                 </Button>
                             </Stack>
 

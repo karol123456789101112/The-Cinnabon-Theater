@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 import {
     Paper,
@@ -13,24 +14,26 @@ import {
 } from "@mui/material";
 
 export default function AddMovieScreeningForm({
-          form,
-          movies,
-          screeningRooms,
-          onChange,
-          onSubmit,
-      }) {
+                                                  form,
+                                                  movies,
+                                                  screeningRooms,
+                                                  onChange,
+                                                  onSubmit,
+                                              }) {
+    const { t } = useTranslation();
+
     return (
         <Paper elevation={4} sx={{ p: 3 }}>
 
             <Typography variant="h6" gutterBottom>
-                Add screening
+                {t("screening.addTitle")}
             </Typography>
 
             <Stack spacing={2}>
 
                 {/* PRICE */}
                 <TextField
-                    label="Price"
+                    label={t("screening.price")}
                     type="number"
                     value={form.price}
                     onChange={(e) =>
@@ -41,7 +44,7 @@ export default function AddMovieScreeningForm({
 
                 {/* START TIME */}
                 <TextField
-                    label="Start time"
+                    label={t("screening.startTime")}
                     type="datetime-local"
                     value={form.startTime}
                     onChange={(e) =>
@@ -53,17 +56,17 @@ export default function AddMovieScreeningForm({
 
                 {/* MOVIE SELECT */}
                 <FormControl fullWidth>
-                    <InputLabel>Movie</InputLabel>
+                    <InputLabel>{t("screening.movie")}</InputLabel>
 
                     <Select
                         value={form.movieId ?? ""}
-                        label="Movie"
+                        label={t("screening.movie")}
                         onChange={(e) =>
                             onChange("movieId", Number(e.target.value))
                         }
                     >
                         <MenuItem value="">
-                            Wybierz film
+                            {t("screening.selectMovie")}
                         </MenuItem>
 
                         {movies.map((m) => (
@@ -76,11 +79,11 @@ export default function AddMovieScreeningForm({
 
                 {/* ROOM SELECT */}
                 <FormControl fullWidth>
-                    <InputLabel>Screening room</InputLabel>
+                    <InputLabel>{t("screening.room")}</InputLabel>
 
                     <Select
                         value={form.screeningRoomId ?? ""}
-                        label="Screening room"
+                        label={t("screening.room")}
                         onChange={(e) =>
                             onChange(
                                 "screeningRoomId",
@@ -89,12 +92,12 @@ export default function AddMovieScreeningForm({
                         }
                     >
                         <MenuItem value="">
-                            Wybierz salę
+                            {t("screening.selectRoom")}
                         </MenuItem>
 
                         {screeningRooms.map((sr) => (
                             <MenuItem key={sr.id} value={sr.id}>
-                                Sala {sr.roomNumber}
+                                {t("screening.room")} {sr.roomNumber}
                             </MenuItem>
                         ))}
                     </Select>
@@ -106,7 +109,7 @@ export default function AddMovieScreeningForm({
                     size="large"
                     onClick={onSubmit}
                 >
-                    Add screening
+                    {t("screening.add")}
                 </Button>
 
             </Stack>

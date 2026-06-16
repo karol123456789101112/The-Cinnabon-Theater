@@ -14,9 +14,12 @@ import {
     Divider
 } from "@mui/material";
 
+import { useTranslation } from "react-i18next";
+
 export default function PaymentPage() {
     const location = useLocation();
     const navigate = useNavigate();
+    const { t } = useTranslation();
 
     const { seat, movieScreeningId } = location.state || {};
 
@@ -29,7 +32,7 @@ export default function PaymentPage() {
                 <AppHeader />
                 <Container maxWidth="sm" sx={{ mt: 6 }}>
                     <Alert severity="error">
-                        Błąd: brak danych rezerwacji
+                        {t("payment.error")}
                     </Alert>
 
                     <Button
@@ -37,7 +40,7 @@ export default function PaymentPage() {
                         variant="contained"
                         onClick={() => navigate(-1)}
                     >
-                        Wróć
+                        {t("payment.back")}
                     </Button>
                 </Container>
             </>
@@ -61,7 +64,7 @@ export default function PaymentPage() {
                 <AppHeader />
                 <Container maxWidth="sm" sx={{ mt: 6 }}>
                     <Alert severity="success">
-                        Płatność zakończona — bilet został utworzony 🎬
+                        {t("payment.success")}
                     </Alert>
 
                     <Button
@@ -69,7 +72,7 @@ export default function PaymentPage() {
                         variant="contained"
                         onClick={() => navigate("/")}
                     >
-                        Wróć na stronę główną
+                        {t("payment.backHome")}
                     </Button>
                 </Container>
             </>
@@ -87,7 +90,7 @@ export default function PaymentPage() {
 
                         {/* TITLE */}
                         <Typography variant="h4" fontWeight="bold" textAlign="center">
-                            Płatność
+                            {t("payment.title")}
                         </Typography>
 
                         <Divider />
@@ -100,9 +103,9 @@ export default function PaymentPage() {
                             </Typography>
 
                             <Stack direction="row" spacing={1} flexWrap="wrap">
-                                <Chip label={`Data: ${resVM.reservationInfo?.date}`} />
-                                <Chip label={`Godzina: ${resVM.reservationInfo?.startTime}`} />
-                                <Chip label={`Sala: ${resVM.reservationInfo?.roomNumber}`} />
+                                <Chip label={`${t("payment.data")}: ${resVM.reservationInfo?.date}`} />
+                                <Chip label={`${t("payment.time")}: ${resVM.reservationInfo?.startTime}`} />
+                                <Chip label={`${t("payment.room")}: ${resVM.reservationInfo?.roomNumber}`} />
                             </Stack>
 
                         </Stack>
@@ -112,15 +115,15 @@ export default function PaymentPage() {
                         {/* SEAT INFO */}
                         <Stack spacing={1}>
                             <Typography>
-                                Miejsce: <b>{seat.row}{seat.number}</b>
+                                {t("payment.seat")}: <b>{seat.row}{seat.number}</b>
                             </Typography>
 
                             <Typography>
-                                Czas trwania: {resVM.reservationInfo?.duration} min
+                                {t("payment.duration")}: {resVM.reservationInfo?.duration} min
                             </Typography>
 
                             <Typography variant="h6" color="primary">
-                                Cena: {resVM.reservationInfo?.price} zł
+                                {t("payment.price")}: {resVM.reservationInfo?.price} zł
                             </Typography>
                         </Stack>
 
@@ -134,7 +137,9 @@ export default function PaymentPage() {
                             onClick={onPay}
                             disabled={vm.loading}
                         >
-                            {vm.loading ? "Przetwarzanie..." : "Zapłać"}
+                            {vm.loading
+                                ? t("payment.processing")
+                                : t("payment.pay")}
                         </Button>
 
                     </Stack>

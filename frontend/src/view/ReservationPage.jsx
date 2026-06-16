@@ -13,12 +13,15 @@ import {
     Divider,
     Alert
 } from "@mui/material";
+
 import AppHeader from "./components/AppHeader";
+import { useTranslation } from "react-i18next";
 
 export default function ReservationPage() {
     const vm = useReservationViewModel();
     const { id: movieScreeningId } = useParams();
     const navigate = useNavigate();
+    const { t } = useTranslation();
 
     const [selectedSeat, setSelectedSeat] = useState(null);
 
@@ -48,6 +51,7 @@ export default function ReservationPage() {
     return (
         <>
             <AppHeader />
+
             <Container maxWidth="md" sx={{ py: 4 }}>
 
                 <Stack spacing={3}>
@@ -55,31 +59,37 @@ export default function ReservationPage() {
                     {/* MOVIE INFO */}
                     <Paper elevation={4} sx={{ p: 3, borderRadius: 3 }}>
                         <Stack spacing={1}>
+
                             <Typography variant="h5" fontWeight="bold">
                                 {vm.reservationInfo?.movieTitle}
                             </Typography>
 
                             <Typography color="text.secondary">
-                                {vm.reservationInfo?.genres?.join(", ")}
+                                {vm.reservationInfo?.genres.map(g => t(`genres.${g}`)).join(", ")}
                             </Typography>
 
                             <Divider />
 
                             <Stack direction="row" spacing={1} flexWrap="wrap">
-                                <Chip label={`Data: ${vm.reservationInfo?.date}`} />
-                                <Chip label={`Godzina: ${vm.reservationInfo?.startTime}`} />
-                                <Chip label={`Sala: ${vm.reservationInfo?.roomNumber}`} />
-                                <Chip label={`Cena: ${vm.reservationInfo?.price} zł`} color="primary" />
+                                <Chip label={`${t("reservation.date")}: ${vm.reservationInfo?.date}`} />
+                                <Chip label={`${t("reservation.time")}: ${vm.reservationInfo?.startTime}`} />
+                                <Chip label={`${t("reservation.room")}: ${vm.reservationInfo?.roomNumber}`} />
+                                <Chip
+                                    label={`${t("reservation.price")}: ${vm.reservationInfo?.price} zł`}
+                                    color="primary"
+                                />
                             </Stack>
+
                         </Stack>
                     </Paper>
 
                     {/* SEATS */}
                     <Paper elevation={4} sx={{ p: 3, borderRadius: 3 }}>
+
                         <Stack spacing={2}>
 
                             <Typography variant="h6" textAlign="center">
-                                Wybierz miejsce
+                                {t("reservation.chooseSeat")}
                             </Typography>
 
                             {Object.entries(groupedSeats || {}).map(([row, seats]) => (
@@ -93,9 +103,7 @@ export default function ReservationPage() {
                                     }}
                                 >
                                     {/* ROW LABEL */}
-                                    <Typography
-                                        sx={{ width: 30, fontWeight: "bold" }}
-                                    >
+                                    <Typography sx={{ width: 30, fontWeight: "bold" }}>
                                         {row}
                                     </Typography>
 
@@ -141,15 +149,14 @@ export default function ReservationPage() {
                         <Alert
                             severity="info"
                             action={
-                                <Button
-                                    variant="contained"
-                                    onClick={handlePayment}
-                                >
-                                    Płatność
+                                <Button variant="contained" onClick={handlePayment}>
+                                    {t("reservation.payment")}
                                 </Button>
                             }
                         >
-                            Wybrane miejsce: rząd {selectedSeat.row}, miejsce {selectedSeat.number}
+                            {t("reservation.selectedSeat")}:{" "}
+                            {t("reservation.row")} {selectedSeat.row},{" "}
+                            {t("reservation.seat")} {selectedSeat.number}
                         </Alert>
                     )}
 
