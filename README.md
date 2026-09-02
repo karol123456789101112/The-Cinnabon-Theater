@@ -76,6 +76,130 @@ The frontend was implemented using **React** and communicates with the backend a
 
 The application supports multiple languages through an internationalization mechanism, allowing users to switch between available language versions of the interface.
 
+# How to Run
+
+## Requirements
+
+Make sure you have installed:
+
+- JDK 25
+- Maven
+- Apache Tomcat 11
+- PostgreSQL
+- Node.js and npm
+---
+
+## 1. Configure PostgreSQL
+
+Create a database:
+
+```text
+The-Cinnabon-Theater
+```
+
+The application expects:
+
+```text
+Host: localhost
+Port: 5432
+Database: The-Cinnabon-Theater
+Username: admin
+Password: admin
+```
+
+---
+
+## 2. Build the Backend
+
+From the project root:
+
+```cmd
+mvn clean package
+```
+
+The WAR file will be generated in:
+
+```text
+target/The-Cinnabon-Theater-1.0-SNAPSHOT.war
+```
+
+---
+
+## 3. Deploy to Tomcat
+
+Copy the generated WAR file:
+
+```text
+target/The-Cinnabon-Theater-1.0-SNAPSHOT.war
+```
+
+to Tomcat's `webapps` directory and rename it to:
+
+```text
+ROOT.war
+```
+
+For example:
+
+```text
+C:\Program Files\Apache Software Foundation\Tomcat 11.0\webapps\ROOT.war
+```
+
+> Make sure there is no existing `ROOT` application in the `webapps` directory, or replace it with the project WAR.
+
+This deploys the application using the **root context path `/`**, so the backend is available directly at:
+
+```text
+http://localhost:8081/
+```
+Make sure Tomcat is configured to use port **8081**.
+
+---
+
+## 4. Start Tomcat
+
+Open:
+
+```text
+C:\Program Files\Apache Software Foundation\Tomcat 11.0\bin
+```
+
+and run:
+
+```cmd
+startup.bat
+```
+
+Check the Tomcat logs and make sure they show:
+
+```text
+JVM Version: 25.0.2
+```
+
+The backend should be available at:
+
+```text
+http://localhost:8081
+```
+
+---
+
+## 5. Start the Frontend
+
+Open a new terminal:
+
+```cmd
+cd frontend
+npm install
+npm start
+```
+
+The frontend should be available at:
+
+```text
+http://localhost:3000
+```
+
 ## Author
 
 **Karol Kwapiński**
