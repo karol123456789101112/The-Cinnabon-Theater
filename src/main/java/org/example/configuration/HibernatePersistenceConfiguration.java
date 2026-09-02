@@ -27,7 +27,7 @@ public class HibernatePersistenceConfiguration {
 
         HikariConfig config = new HikariConfig();
         config.setJdbcUrl("jdbc:postgresql://localhost:5432/The-Cinnabon-Theater");
-        config.setUsername("postgres");
+        config.setUsername("admin");
         config.setPassword("admin");
         config.setDriverClassName("org.postgresql.Driver");
 
